@@ -22,14 +22,14 @@ const Toolbar: React.FC<ToolbarProps> = ({
   onVolumeChange,
 }) => {
   return (
-    <footer className="sticky bottom-0 left-0 right-0 bg-gray-800 bg-opacity-90 p-2 md:p-4 shadow-2xl">
-      <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center gap-4">
+    <footer className="sticky bottom-0 left-0 right-0 bg-gray-800 bg-opacity-90 p-2 shadow-inner">
+      <div className="w-full mx-auto flex flex-col md:flex-row justify-center items-center gap-2">
         {/* Tool Selector */}
         <div className="flex items-center gap-2 bg-gray-700 p-2 rounded-lg">
-          <h3 className="text-white font-bold mr-2 hidden md:block">Tool:</h3>
+          <h3 className="text-white font-bold mr-2 hidden lg:block">Tool:</h3>
           <button
             onClick={() => onToolChange(ToolType.Pickaxe)}
-            className={`p-2 md:p-3 rounded-lg text-2xl transition-all duration-200 ${
+            className={`p-3 rounded-lg text-3xl transition-all duration-200 ${
               selectedTool === ToolType.Pickaxe
                 ? 'bg-blue-500 ring-4 ring-blue-300'
                 : 'bg-gray-600 hover:bg-gray-500'
@@ -40,7 +40,7 @@ const Toolbar: React.FC<ToolbarProps> = ({
           </button>
           <button
             onClick={() => onToolChange(ToolType.Place)}
-            className={`p-2 md:p-3 rounded-lg text-2xl transition-all duration-200 ${
+            className={`p-3 rounded-lg text-3xl transition-all duration-200 ${
               selectedTool === ToolType.Place
                 ? 'bg-blue-500 ring-4 ring-blue-300'
                 : 'bg-gray-600 hover:bg-gray-500'
@@ -51,34 +51,36 @@ const Toolbar: React.FC<ToolbarProps> = ({
           </button>
         </div>
 
-        <div className="h-8 w-px bg-gray-600 hidden sm:block"></div>
-
         {/* Block Inventory */}
-        <div className="flex items-center gap-2 bg-gray-700 p-2 rounded-lg flex-wrap justify-center">
-            <h3 className="text-white font-bold mr-2 hidden md:block">Block:</h3>
+        <div className="flex-1 w-full md:w-auto flex items-center gap-2 bg-gray-700 p-2 rounded-lg min-w-0">
+          <h3 className="text-white font-bold mr-2 hidden lg:block">Block:</h3>
+          <div className="flex-1 flex items-center overflow-x-auto gap-2 pb-2 -mb-2">
             {inventoryBlocks.map((block) => (
-                <button
-                    key={block}
-                    onClick={() => onBlockChange(block)}
-                    className={`p-2 md:p-3 rounded-lg text-2xl transition-all duration-200 ${
-                        selectedTool === ToolType.Place && selectedBlock === block
-                        ? 'bg-green-500 ring-4 ring-green-400 shadow-lg shadow-green-400/50 scale-110'
-                        : 'bg-gray-600 hover:bg-gray-500'
-                    } disabled:opacity-50 disabled:cursor-not-allowed`}
-                    disabled={selectedTool !== ToolType.Place}
-                    title={BlockType[block]}
-                    aria-label={`Select ${BlockType[block]} block`}
-                >
-                    {BLOCK_ICONS[block]}
-                </button>
+              <button
+                key={block}
+                onClick={() => onBlockChange(block)}
+                className={`flex-shrink-0 p-3 rounded-lg text-3xl transition-all duration-200 ${
+                  selectedTool === ToolType.Place && selectedBlock === block
+                    ? 'bg-green-500 ring-4 ring-green-400 shadow-lg shadow-green-400/50 scale-110'
+                    : 'bg-gray-600 hover:bg-gray-500'
+                } disabled:opacity-50 disabled:cursor-not-allowed`}
+                disabled={selectedTool !== ToolType.Place}
+                title={BlockType[block]}
+                aria-label={`Select ${BlockType[block]} block`}
+              >
+                {BLOCK_ICONS[block]}
+              </button>
             ))}
+          </div>
         </div>
 
-        <div className="h-8 w-px bg-gray-600 hidden sm:block"></div>
-
         {/* Volume Control */}
-        <div className="flex items-center gap-2 bg-gray-700 p-2 rounded-lg">
-          <label htmlFor="volume-slider" className="text-white text-2xl" aria-label="Volume">
+        <div className="hidden md:flex items-center gap-2 bg-gray-700 p-2 rounded-lg">
+          <label
+            htmlFor="volume-slider"
+            className="text-white text-3xl"
+            aria-label="Volume"
+          >
             🔊
           </label>
           <input

@@ -401,18 +401,18 @@ const App: React.FC = () => {
     selectedTool === ToolType.Pickaxe ? 'cursor-crosshair' : 'cursor-grab';
 
   return (
-    <div className="flex flex-col h-screen font-sans">
+    <div className="flex flex-col h-dvh font-sans">
       <header className="bg-gray-800 text-white p-2 text-center shadow-md z-10">
         <h1 className="text-xl md:text-2xl font-bold">React Minecraft World</h1>
         <p className="text-xs text-gray-400 italic mt-1">
           created by kwang chien Team 1
         </p>
-        <p className="text-sm text-gray-300 mt-2">
+        <p className="text-sm text-gray-300 mt-2 hidden sm:block">
           Scroll left or right to explore the infinite world!
         </p>
       </header>
       <main
-        className={`flex-grow overflow-hidden p-4 bg-gray-900 flex flex-col ${cursorClass}`}
+        className={`flex-grow overflow-hidden p-1 sm:p-2 md:p-4 bg-gray-900 flex flex-col ${cursorClass}`}
       >
         {world.length > 0 ? (
           <GameBoard

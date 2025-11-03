@@ -25,13 +25,18 @@ const GameBoard: React.FC<GameBoardProps> = ({
   scrollContainerRef,
   gridRef,
 }) => {
-  const [cellSize, setCellSize] = useState(28); // Default size
+  const [cellSize, setCellSize] = useState(36); // Default size for mobile
 
   useLayoutEffect(() => {
-    if (gridRef.current?.children[0]) {
-      const cell = gridRef.current.children[0] as HTMLElement;
-      setCellSize(cell.offsetWidth);
+    const updateCellSize = () => {
+       if (gridRef.current?.children[0]) {
+        const cell = gridRef.current.children[0] as HTMLElement;
+        setCellSize(cell.offsetWidth);
+      }
     }
+    updateCellSize();
+    window.addEventListener('resize', updateCellSize);
+    return () => window.removeEventListener('resize', updateCellSize);
   }, [world[0].length]); // Recalculate if world width changes
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -55,7 +60,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
     <div
       ref={scrollContainerRef}
       onScroll={handleScroll}
-      className="overflow-auto border-2 border-gray-700 rounded-lg relative"
+      className="overflow-auto border-2 border-gray-700 rounded-lg relative h-full"
     >
       <div
         ref={gridRef}
@@ -68,7 +73,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
           row.map((block, x) => (
             <div
               key={`${x}-${y}`}
-              className={`w-5 h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 ${BLOCK_STYLES[block]} cursor-pointer hover:border-2 hover:border-yellow-300 hover:brightness-125 flex items-center justify-center text-xs md:text-sm`}
+              className={`w-9 h-9 md:w-7 md:h-7 ${BLOCK_STYLES[block]} cursor-pointer hover:border-2 hover:border-yellow-300 hover:brightness-125 flex items-center justify-center text-sm md:text-base`}
               onClick={() => onCellClick(x, y)}
             >
               {BLOCK_ICONS[block]}

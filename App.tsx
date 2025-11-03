@@ -63,7 +63,7 @@ const App: React.FC = () => {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     const gainNode = ctx.createGain();
-    gainNode.gain.setValueAtTime(0.1 * volume, ctx.currentTime);
+    gainNode.gain.setValueAtTime(0.5 * volume, ctx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
     source.connect(gainNode);
     gainNode.connect(ctx.destination);
@@ -78,7 +78,7 @@ const App: React.FC = () => {
     const gainNode = ctx.createGain();
     oscillator.type = 'sine';
     oscillator.frequency.setValueAtTime(200, ctx.currentTime);
-    gainNode.gain.setValueAtTime(0.2 * volume, ctx.currentTime);
+    gainNode.gain.setValueAtTime(0.6 * volume, ctx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(
       0.0001,
       ctx.currentTime + 0.15
